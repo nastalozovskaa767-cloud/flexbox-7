@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FLEX — Магазин одягу</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    color: #333;
+}
+
+/* HEADER */
+header {
+    background: #221f1f;
+    color: white;
+    padding: 20px 6%;
+}
+
+.header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+    color: #00a046;
+    letter-spacing: 3px;
+}
+
+.catalog-btn {
+    background: #333;
+    color: white;
+    border: 1px solid #777;
+    padding: 13px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.search {
+    display: flex;
+    flex: 1;
+    max-width: 600px;
+}
+
+.search input {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 5px 0 0 5px;
+}
+
+.search button {
+    background: #00a046;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 0 5px 5px 0;
+    cursor: pointer;
+}
+
+.header-actions {
+    display: flex;
+    gap: 20px;
+    font-size: 20px;
+}
+
+.header-menu {
+    display: flex;
+    gap: 30px;
+    margin-top: 25px;
+}
+
+.header-menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.header-menu a:hover {
+    color: #00a046;
+}
+
+/* HERO */
+.hero {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #ccc;
+    font-size: 17px;
+}
+
+.hero button {
+    margin-top: 25px;
+    padding: 14px 30px;
+    border: none;
+    background: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.hero button:hover {
+    background: #00a046;
+    color: white;
+}
+
+/* MAIN CATALOG */
+.catalog-layout {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 25px;
+    padding: 40px 6%;
+}
+
+/* LEFT SIDEBAR */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.sidebar-box {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.sidebar-box h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.sidebar-box p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.sidebar-box a {
+    display: block;
+    color: #333;
+    text-decoration: none;
+    padding: 9px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+.sidebar-box a:hover {
+    color: #00a046;
+}
+
+.sidebar-button {
+    display: block;
+    width: 100%;
+    padding: 11px;
+    background: #00a046;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+/* RIGHT BLOCK */
+.catalog-content {
+    min-width: 0;
+}
+
+.welcome {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    color: #777;
+    line-height: 1.6;
+}
+
+/* CATEGORIES */
+.categories-title {
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.category {
+    background: white;
+    padding: 22px 15px;
+    text-align: center;
+    border-radius: 8px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.category:hover {
+    transform: translateY(-4px);
+    color: #00a046;
+}
+
+.category .icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.category h3 {
+    font-size: 15px;
+}
+
+/* PRODUCTS */
+.section-title {
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.rating {
+    color: orange;
+    margin: 12px 0;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+
+.description {
+    font-size: 14px;
+    color: #777;
+    line-height: 1.5;
+}
+
+.price {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.buy {
+    flex: 1;
+    padding: 12px;
+    background: #00a046;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.favorite {
+    padding: 12px;
+    background: #eee;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.favorite.selected {
+    color: red;
+}
+
+/* CALCULATOR D.3 */
+.calculator-section {
+    padding: 30px 6% 45px;
+}
+
+.calculator {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 25px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.calculator h2 {
+    margin-bottom: 10px;
+    font-size: 25px;
+}
+
+.calculator p {
+    color: #777;
+    margin-bottom: 18px;
+    line-height: 1.5;
+}
+
+.calculator label {
+    display: block;
+    margin: 14px 0 7px;
+    font-weight: bold;
+}
+
+.calculator input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.calculate-button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 20px;
+    background: #00a046;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.calculate-button:hover {
+    background: #00883c;
+}
+
+#results {
+    margin-top: 18px;
+    padding: 15px;
+    min-height: 50px;
+    background: #f5f5f5;
+    border-radius: 5px;
+    line-height: 1.8;
+    white-space: pre-line;
+    font-family: Arial, sans-serif;
+}
+
+.error {
+    color: #c62828;
+}
+
+/* FOOTER */
+footer {
+    background: #221f1f;
+    color: white;
+    text-align: center;
+    padding: 35px;
+    margin-top: 30px;
+}
+
+footer p {
+    margin-top: 10px;
+    color: #ccc;
+}
+
+/* MOBILE */
+@media (max-width: 800px) {
+    .catalog-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .categories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .header-top {
+        flex-wrap: wrap;
+    }
+
+    .search {
+        order: 3;
+        flex-basis: 100%;
+    }
+}
+
+@media (max-width: 500px) {
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .header-menu {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="header-top">
+
+        <div class="logo">FLEX.</div>
+
+        <button class="catalog-btn"
+        onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">
+            ☰ Каталог
+        </button>
+
+        <div class="search">
+            <input type="text" placeholder="Я шукаю...">
+            <button onclick="alert('Введіть назву товару для пошуку!')">
+                Знайти
+            </button>
+        </div>
+
+        <div class="header-actions">
+            <span>UA</span>
+            <span>♡</span>
+            <span>🛒</span>
+        </div>
+
+    </div>
+
+    <nav class="header-menu">
+        <a href="#">Головна</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#products">Товари</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#contacts">Контакти</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+
+    <h1>YOUR STYLE. YOUR FLEX.</h1>
+
+    <p>Одяг, взуття та аксесуари для твого стилю.</p>
+
+    <button onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">
+        ПЕРЕГЛЯНУТИ КАТАЛОГ
+    </button>
+
+</section>
+
+<!-- CATALOG -->
+<main class="catalog-layout" id="catalog">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-box">
+            <h3>Довідковий центр</h3>
+            <a href="#contacts">Про магазин</a>
+            <a href="#contacts">Доставка та оплата</a>
+            <a href="#contacts">Повернення товару</a>
+            <a href="#contacts">Часті запитання</a>
+            <a href="#contacts">Зв'язатися з нами</a>
+        </div>
+
+        <div class="sidebar-box">
+            <h3>Ласкаво просимо!</h3>
+
+            <p>
+                Раді бачити тебе в магазині FLEX.
+                Тут ти знайдеш стильний одяг,
+                взуття та аксесуари.
+            </p>
+
+            <button class="sidebar-button"
+            onclick="alert('Дякуємо, що обираєш FLEX!')">
+                Дізнатися більше
+            </button>
+        </div>
+
+        <div class="sidebar-box">
+            <h3>Категорії товарів</h3>
+            <a href="#products">👟 Взуття</a>
+            <a href="#products">👕 Одяг</a>
+            <a href="#products">👜 Аксесуари</a>
+            <a href="#products">🧥 Верхній одяг</a>
+            <a href="#products">🎒 Сумки</a>
+        </div>
+
+        <div class="sidebar-box">
+            <h3>Інформація</h3>
+            <a href="#contacts">Про нас</a>
+            <a href="#contacts">Наші контакти</a>
+            <a href="#contacts">Умови використання</a>
+        </div>
+
+    </aside>
+
+    <!-- RIGHT CONTENT -->
+    <section class="catalog-content">
+
+        <div class="welcome">
+
+            <h2>Ласкаво просимо до FLEX!</h2>
+
+            <p>
+                FLEX — це магазин сучасного одягу,
+                взуття та аксесуарів. Обирай улюблені
+                товари та створюй власний неповторний стиль.
+            </p>
+
+        </div>
+
+        <h2 class="categories-title">Каталог товарів</h2>
+
+        <div class="categories">
+
+            <div class="category">
+                <div class="icon">👟</div>
+                <h3>Взуття</h3>
+            </div>
+
+            <div class="category">
+                <div class="icon">👕</div>
+                <h3>Одяг</h3>
+            </div>
+
+            <div class="category">
+                <div class="icon">👜</div>
+                <h3>Аксесуари</h3>
+            </div>
+
+            <div class="category">
+                <div class="icon">🧥</div>
+                <h3>Верхній одяг</h3>
+            </div>
+
+            <div class="category">
+                <div class="icon">🎒</div>
+                <h3>Сумки</h3>
+            </div>
+
+            <div class="category">
+                <div class="icon">🧢</div>
+                <h3>Головні убори</h3>
+            </div>
+
+        </div>
+
+        <h2 class="section-title" id="products">
+            Популярні товари
+        </h2>
+
+        <div class="products">
+
+            <div class="card">
+
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"
+                alt="Кросівки">
+
+                <div class="rating">★★★★★</div>
+
+                <h3>Nike Air Max</h3>
+
+                <p class="description">
+                    Стильні спортивні кросівки
+                    для щоденного використання.
+                </p>
+
+                <p class="price">2 500 грн</p>
+
+                <div class="buttons">
+                    <button class="buy">Купити</button>
+                    <button class="favorite">♡ Обране</button>
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"
+                alt="Футболка">
+
+                <div class="rating">★★★★★</div>
+
+                <h3>Basic T-shirt</h3>
+
+                <p class="description">
+                    Базова футболка з м'якої
+                    та приємної тканини.
+                </p>
+
+                <p class="price">850 грн</p>
+
+                <div class="buttons">
+                    <button class="buy">Купити</button>
+                    <button class="favorite">♡ Обране</button>
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600"
+                alt="Сумка">
+
+                <div class="rating">★★★★★</div>
+
+                <h3>Classic Bag</h3>
+
+                <p class="description">
+                    Елегантна сумка для
+                    стильного повсякденного образу.
+                </p>
+
+                <p class="price">1 700 грн</p>
+
+                <div class="buttons">
+                    <button class="buy">Купити</button>
+                    <button class="favorite">♡ Обране</button>
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <img src="https://images.unsplash.com/photo-1548883354-7622d03aca27?w=600"
+                alt="Худі">
+
+                <div class="rating">★★★★★</div>
+
+                <h3>Oversize Hoodie</h3>
+
+                <p class="description">
+                    Зручне худі в стилі oversize
+                    для комфортного образу.
+                </p>
+
+                <p class="price">1 450 грн</p>
+
+                <div class="buttons">
+                    <button class="buy">Купити</button>
+                    <button class="favorite">♡ Обране</button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+</main>
+
+<!-- CALCULATOR D.3 -->
+<section class="calculator-section" id="calculator">
+
+    <div class="calculator">
+
+        <h2>Операції з числами</h2>
+
+        <p>
+            Введи два числа та натисни кнопку,
+            щоб побачити результати всіх операцій.
+        </p>
+
+        <label for="number1">Перше число:</label>
+
+        <input
+            type="number"
+            id="number1"
+            placeholder="Введіть перше число"
+            step="any"
+        >
+
+        <label for="number2">Друге число:</label>
+
+        <input
+            type="number"
+            id="number2"
+            placeholder="Введіть друге число"
+            step="any"
+        >
+
+        <button class="calculate-button" onclick="calculate()">
+            Обчислити
+        </button>
+
+        <div id="results">
+            Тут з'являться результати.
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer id="contacts">
+
+    <h2>FLEX.</h2>
+
+    <p>Твій стиль починається тут.</p>
+
+    <p>© 2026 FLEX Store</p>
+
+</footer>
+
+<script>
+
+// Кнопки обраного
+document.querySelectorAll(".favorite").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        this.classList.toggle("selected");
+
+        if (this.classList.contains("selected")) {
+            this.textContent = "♥ Обране";
+        } else {
+            this.textContent = "♡ Обране";
+        }
+
+    });
+
+});
+
+
+// Кнопки купівлі
+document.querySelectorAll(".buy").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        this.textContent = "Додано!";
+
+        alert("Товар додано до кошика!");
+
+    });
+
+});
+
+
+// КАЛЬКУЛЯТОР D.3
+function calculate() {
+
+    let a = document.getElementById("number1").value;
+    let b = document.getElementById("number2").value;
+
+    let results = document.getElementById("results");
+
+    // Перевірка введення чисел
+    if (a === "" || b === "") {
+
+        results.className = "error";
+        results.textContent = "Введіть обидва числа!";
+
+        return;
+
+    }
+
+    // Перетворення тексту на числа
+    a = Number(a);
+    b = Number(b);
+
+    // Результати всіх операцій
+    let output = "";
+
+    output += a + " + " + b + " = " + (a + b) + "\n";
+
+    output += a + " - " + b + " = " + (a - b) + "\n";
+
+    output += a + " * " + b + " = " + (a * b) + "\n";
+
+    if (b !== 0) {
+
+        output += a + " / " + b + " = " + (a / b);
+
+    } else {
+
+        output += "Ділення на нуль неможливе.";
+
+    }
+
+    // Виведення результатів
+    results.className = "";
+    results.textContent = output;
+
+}
+
+</script>
+
+</body>
+</html>
